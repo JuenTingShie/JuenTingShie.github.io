@@ -1,0 +1,71 @@
+# Sveltia CMS: https://sveltiacms.app/docs
+# Saving in the CMS commits to blog-source/main, which triggers the deploy workflow.
+backend:
+  name: github
+  repo: JuenTingShie/blog-source
+  branch: main
+  # "Sign In with GitHub" goes through cms-auth/ (a Cloudflare Worker on cms-auth.sating.cc).
+  # "Sign In with Token" still works without it.
+  base_url: https://cms-auth.sating.cc
+
+site_url: https://blog.sating.cc
+display_url: https://blog.sating.cc
+
+media_folder: source/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: source/_posts
+    filter: { field: categories, value: blog }
+    create: true
+    slug: '{{slug}}'
+    sortable_fields: [date, title]
+    fields:
+      - { name: layout, widget: hidden, default: post }
+      - { name: categories, widget: hidden, default: blog }
+      - { name: title, label: 標題, widget: string }
+      - { name: date, label: 日期, widget: datetime, format: 'YYYY-MM-DD HH:mm:ss', default: '{{now}}' }
+      - { name: excerpt, label: 摘要, widget: string, required: false }
+      - { name: featured_image, label: 封面圖, widget: image, required: false }
+      - name: tags
+        label: 標籤
+        widget: list
+        default: [blog]
+        required: false
+      - { name: body, label: 內文, widget: markdown, modes: [rich_text, raw] }
+
+  - name: poems
+    label: 詩
+    label_singular: 詩
+    folder: source/_posts
+    filter: { field: categories, value: poem }
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}'
+    sortable_fields: [date, title]
+    fields:
+      - { name: layout, widget: hidden, default: post }
+      - { name: categories, widget: hidden, default: poem }
+      - { name: title, label: 標題, widget: string }
+      - { name: date, label: 日期, widget: datetime, format: 'YYYY-MM-DD HH:mm:ss', default: '{{now}}' }
+      - name: photos
+        label: 照片
+        widget: list
+        required: false
+        field: { name: photo, label: 照片, widget: image }
+      - { name: body, label: 內文, widget: markdown, modes: [rich_text, raw] }
+
+  - name: pages
+    label: 頁面
+    files:
+      - name: about
+        label: 關於我
+        file: source/about/index.md
+        fields:
+          - { name: layout, widget: hidden, default: page }
+          - { name: title, label: 標題, widget: string }
+          - { name: date, label: 日期, widget: datetime, format: 'YYYY-MM-DD HH:mm:ss', default: '{{now}}' }
+          # raw first: the table has lists inside cells, which the rich text editor can't round-trip
+          - { name: body, label: 內文, widget: markdown, modes: [raw, rich_text] }

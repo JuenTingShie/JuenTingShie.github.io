@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search> 
+  
+  
+    
+    <entry>
+      <title>2022-06-18</title>
+      <link href="/2022/06/17/2022-06-18/"/>
+      <url>/2022/06/17/2022-06-18/</url>
+      
+        <content type="html"><![CDATA[MANSUN’s電影音樂清單📻 Say Anything《情到深處》｜1989｜dir. Cameron Crowe我不要你愛我了我不要期待你愛我了我只想靜靜地躺下  但總有個背影攪局我會在夢裡跟著背影走了一輩子  然後一個人醒來    ]]></content>
+      
+      
+      <categories>
+          
+          <category> poem </category>
+          
+      </categories>
+      
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>利用 Github Action 自動部屬</title>
+      <link href="/2022/04/22/deploy-with-action/"/>
+      <url>/2022/04/22/deploy-with-action/</url>
+      
+        <content type="html"><![CDATA[欸我不是用主機也想改一下小功能某天在滑手機的時候，突然看到某個好像很讚的hexo-plugin，就想把他加到這個小東西上面，可是怎麼辦，我的hexo資料都在主機裡面…底下突然超級認真:阿所以要怎麼辦到呢?阿所以要怎麼辦到呢?Repo 設定設定忽略檔然後要開始Github Action囉阿然後咧?Repo 設定首先創一個Private的Repo(Github現在不用錢)，底下稱為原始檔repo。在主機裡面的原始檔資料夾中，把這個repo加到你的git remote，如果像我是用VScode的話可以這樣加入:如果是喜歡CommandLine就要這樣:阿需要登入自己登入。設定忽略檔加入 .gitignore 檔案然後要開始Github Action囉開始進入我的tempo了你知道嗎?產生金鑰給Github Action用在原始檔 repo，設定 HEXO_DEPLOY_PRI ，貼上 deploy-with-action 的內容。在blog repo，設定 HEXO_DEPLOY_PUB ，貼上 github-deploy-key.pub 的內容。加入Github Action的.yml檔阿如果Node.js有新的LTS，就改這邊: node-version: [‘16’]改一下_config.yml好懶喔自己看gif阿然後咧?就全部通通給他git add跟git push上去，就可以等你的Github Action自己跑完囉!寫在後面其實是第一次接觸Github Action，雖然之前有想要摸摸看，但是一直沒有時間。科技宅如我喜歡把東西帶著走，想在沙發上用筆電一邊逛Github，一邊摸狗，一邊懶懶的改blog的小功能，阿沒有把原始檔帶著走不就什麼都做不了!阿既然要這樣搞，不如再把懶人如我，不想用個隨身碟把原始檔裝著四處hexo depoly，當然就是用Github Action讓他可以自己跑完所有的東西啊!這次算是摸到一點CI&#x2F;CD的邊邊，但是還遠遠不及更高深的實作，如果公司的E學園有機會上這些東西的話，我一定上爆。阿所以…我忘記我找到的plugin是什麼了…參考Hexo + github actions 自動化部署 GitHub Actions]]></content>
+      
+      
+      <categories>
+          
+          <category> blog </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> blog </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>加入文章搜尋</title>
+      <link href="/2022/04/18/add-search-to-blog/"/>
+      <url>/2022/04/18/add-search-to-blog/</url>
+      
+        <content type="html"><![CDATA[於是開始寫了…才怪身為程式宅當然是打開Github，看看hexo有什麼神奇好用的擴充套件可以用，文章內容才不是blog的重點。我說過了重點都在課本Document裡!hexo官方的plugins中，就有許多可以用的擴充套件，但是多半是英文，在下班之後還要聚精凝神看英文實在不是一件人道的事情，雖然有tag，但是多半還是懶得看。不過我還是有稍微看一下啦在一番參考研讀之後，打算先以文章搜尋工具hexo-generator-search開始學習怎麼操控hexo。首先當然是:InstallOption選項簡單來說，    path: 把你的文章產生出用於搜尋的xml，要放的位置field: 可以選擇要搜尋的類別(post或page)content: 要顯示的內容而主要安裝的方式，雖然沒有直接地說要怎麼安裝，但是作者有給個參考。以下是我的安裝步驟:建立名字叫search.ejs的view，放在themes/layout底下，參考建立名字叫search.js的js function，放在themes/source/js底下，參考把search.ejs加入引用jquery以及剛剛建立的search.js然後微調一下介面然後就變成以下的樣子:結論隨打搜尋的速度很不錯，也為了把這個搜尋頁面搞得像terminal，後端工程師還是得下了一點摸索前端的時間。不過現在這樣看來，是有可能會搜尋到奇怪的東西，不過應該可以透過調整js function把常用的標點符號用regex 過濾掉，就可以解決這些問題，不過天晚了，就先睡覺吧。]]></content>
+      
+      
+      <categories>
+          
+          <category> blog </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> blog </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>關於寫 blog 這檔事</title>
+      <link href="/2022/04/17/start-to-blog/"/>
+      <url>/2022/04/17/start-to-blog/</url>
+      
+        <content type="html"><![CDATA[最近又突然有一些想寫 blog 的動機:黑暗執行緒我不是第一次看到這個 blog，但是因為上班時有一些空檔時間不知道要做什麼，滑 Github 的時間都已經算進去了，而很剛好的，部門目前在使用的主力開發語言是使用C# .Net Framework，黑暗執行緒 剛好有許多的 dotnet 文章，所以我就時不時地點開來看看。………    但是這個跟我想寫 blog 有什麼關係?對阿到底??上班沒時間寫，對阿環境這麼難搞… &#x3D; &#x3D;你有什麼東西值得別人看?唉呦反正說到底你想要給別人看什麼?其實不就是想把重要的東西記錄起來嗎?所以就花了一點時間研究 hexo + github page，祈禱自己會記得時常更新這個 blog，最好是能夠順便把時常忘記的東西給記錄起來，像是 command 之類的東西，不常用就會忘記了，有個地方可以通通蒐集起來一定是比較好。大概就是這樣吧只是想折騰自己學習新東西而已]]></content>
+      
+      
+      <categories>
+          
+          <category> blog </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> blog </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+  
+  
+</search>
